@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================================
+   ROOT THEME VARIABLES
+================================ */
+
+:root {
+  --bg-dark: #020617;
+  --bg-light: #0f172a;
+
+  --glow-cyan: 34 211 238;
+  --glow-violet: 139 92 246;
+
+  --glass-light: rgba(241, 245, 249, 0.6);
+  --glass-dark: rgba(15, 23, 42, 0.6);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background-dark text-slate-200 antialiased overflow-x-hidden;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+/* ================================
+   LIGHT MODE OVERRIDES
+================================ */
+
+.light body {
+  background-color: var(--bg-light);
+  color: #0f172a;
+}
+
+/* ================================
+   GLASSMORPHISM
+================================ */
+
+.glass {
+  background: var(--glass-dark);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.light .glass {
+  background: var(--glass-light);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* ================================
+   NEON GLOW UTILITIES
+================================ */
+
+.glow-cyan {
+  box-shadow:
+    0 0 20px rgba(var(--glow-cyan), 0.4),
+    0 0 60px rgba(var(--glow-cyan), 0.15);
+}
+
+.glow-violet {
+  box-shadow:
+    0 0 20px rgba(var(--glow-violet), 0.4),
+    0 0 60px rgba(var(--glow-violet), 0.15);
+}
+
+.text-glow {
+  text-shadow:
+    0 0 12px rgba(var(--glow-cyan), 0.6),
+    0 0 32px rgba(var(--glow-violet), 0.4);
+}
+
+/* ================================
+   CINEMATIC BACKGROUND LAYERS
+================================ */
+
+.bg-grid {
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    );
+  background-size: 60px 60px;
+}
+
+.bg-radial {
+  background-image: radial-gradient(
+    circle at center,
+    rgba(139, 92, 246, 0.25),
+    transparent 70%
+  );
+}
+
+/* ================================
+   SCROLL ANIMATION POLISH
+================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    rgba(34, 211, 238, 0.6),
+    rgba(139, 92, 246, 0.6)
+  );
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ================================
+   SELECTION
+================================ */
+
+::selection {
+  background: rgba(139, 92, 246, 0.4);
+  color: #fff;
+}
